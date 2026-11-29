@@ -438,6 +438,12 @@
 
         workspaceRules = lib.mkOption {
           type = lib.types.listOf lib.types.attrs;
+          default = [ ];
+        };
+
+        layerRules = lib.mkOption {
+          type = lib.types.listOf lib.types.attrs;
+          default = [ ];
         };
       };
     };
@@ -543,6 +549,7 @@
               animation = cfg.hyprland.animations |> map mkAnimation;
               window_rule = cfg.hyprland.windowRules |> map mkRule;
               workspace_rule = cfg.hyprland.workspaceRules |> map mkRule;
+              layer_rule = cfg.hyprland.layerRules |> map mkRule;
 
               config = {
                 animations.enabled = true;
