@@ -133,7 +133,7 @@
           );
         };
 
-        curve = lib.mkOption {
+        curves = lib.mkOption {
           type = lib.types.listOf (
             lib.types.submodule {
               options = {
@@ -262,7 +262,182 @@
               damping = 15.8273644;
             }
           ];
-          description = "";
+        };
+
+        animations = lib.mkOption {
+          type = lib.types.listOf (
+            lib.types.submodule {
+              options = {
+                leaf = lib.mkOption {
+                  # TODO: Convert to strict enum list of available tree leafs
+                  type = lib.types.str;
+                  description = ''
+                    Animation leaf in the [tree](https://wiki.hypr.land/configuring/core/animations/#animation-tree)
+                  '';
+                };
+
+                enabled = lib.mkOption {
+                  type = lib.types.bool;
+                  default = true;
+                  description = "";
+                };
+
+                speed = lib.mkOption {
+                  type = lib.types.number;
+                  default = 1;
+                  description = ''
+                    Animation speed in deciseconds (100ms each)
+                  '';
+                };
+
+                bezier = lib.mkOption {
+                  type = lib.types.nullOr lib.types.str;
+                  default = null;
+                  description = "";
+                };
+
+                spring = lib.mkOption {
+                  type = lib.types.nullOr lib.types.str;
+                  default = null;
+                  description = "";
+                };
+
+                style = lib.mkOption {
+                  type = lib.types.nullOr lib.types.str;
+                  default = null;
+                  description = "";
+                };
+              };
+            }
+          );
+
+          default = [
+            {
+              leaf = "global";
+              speed = 10;
+              bezier = "default";
+            }
+            {
+              leaf = "border";
+              speed = 5.39;
+              bezier = "easeOutQuint";
+            }
+            {
+              leaf = "windows";
+              speed = 4.79;
+              spring = "easy";
+            }
+            {
+              leaf = "windowsIn";
+              speed = 4.1;
+              spring = "easy";
+              style = "popin 87%";
+            }
+            {
+              leaf = "windowsOut";
+              speed = 1.49;
+              bezier = "linear";
+              style = "popin 87%";
+            }
+            {
+              leaf = "fadeIn";
+              speed = 1.73;
+              bezier = "almostLinear";
+            }
+            {
+              leaf = "fadeOut";
+              speed = 1.46;
+              bezier = "almostLinear";
+            }
+            {
+              leaf = "fade";
+              speed = 3.03;
+              bezier = "quick";
+            }
+            {
+              leaf = "layers";
+              speed = 3.81;
+              bezier = "easeOutQuint";
+            }
+            {
+              leaf = "layersIn";
+              speed = 4;
+              bezier = "easeOutQuint";
+              style = "fade";
+            }
+            {
+              leaf = "layersOut";
+              speed = 1.5;
+              bezier = "linear";
+              style = "fade";
+            }
+            {
+              leaf = "fadeLayersIn";
+              speed = 1.79;
+              bezier = "almostLinear";
+            }
+            {
+              leaf = "fadeLayersOut";
+              speed = 1.39;
+              bezier = "almostLinear";
+            }
+            {
+              leaf = "workspaces";
+              speed = 1.94;
+              bezier = "almostLinear";
+              style = "fade";
+            }
+            {
+              leaf = "workspacesIn";
+              speed = 1.21;
+              bezier = "almostLinear";
+              style = "fade";
+            }
+            {
+              leaf = "workspacesOut";
+              speed = 1.94;
+              bezier = "almostLinear";
+              style = "fade";
+            }
+            {
+              leaf = "zoomFactor";
+              speed = 7;
+              bezier = "quick";
+            }
+          ];
+        };
+
+        windowRules = lib.mkOption {
+          type = lib.types.listOf lib.types.attrs;
+          default = [
+            {
+              name = "suppress-maximize-events";
+              match.class = ".*";
+              suppress_event = "maximize";
+            }
+            {
+              name = "fix-xwayland-drags";
+              match = {
+                class = "^$";
+                title = "^$";
+                xwayland = true;
+                float = true;
+                fullscreen = false;
+                pin = false;
+              };
+              no_focus = true;
+            }
+            {
+              name = "move-hyprland-run";
+              match.class = "hyprland-run";
+              move = "20 monitor_h-120";
+              float = true;
+            }
+          ];
+        };
+
+        workspaceRules = lib.mkOption {
+          type = lib.types.listOf lib.types.attrs;
         };
       };
     };
@@ -326,6 +501,32 @@
               }
             ];
           };
+
+        mkAnimation =
+          {
+            leaf,
+            enabled,
+            speed,
+            bezier ? null,
+            spring ? null,
+            style ? null,
+          }:
+          {
+            _args = [
+              {
+                inherit
+                  leaf
+                  enabled
+                  speed
+                  bezier
+                  spring
+                  style
+                  ;
+              }
+            ];
+          };
+
+        mkRule = rule: { _args = [ rule ]; };
       in
       {
         config = lib.mkIf cfg.hyprland.enable {
@@ -338,9 +539,10 @@
 
               monitor = cfg.hyprland.monitors;
               bind = cfg.hyprland.binds |> map mkBind;
-              curve = cfg.hyprland.curve |> map mkCurve;
-              # animations = cfg.hyprland.animations |> map mkAnimation;
-              # window_rule = cfg.hyprland.windowRules |> map mkWindowRule;
+              curve = cfg.hyprland.curves |> map mkCurve;
+              animation = cfg.hyprland.animations |> map mkAnimation;
+              window_rule = cfg.hyprland.windowRules |> map mkRule;
+              workspace_rule = cfg.hyprland.workspaceRules |> map mkRule;
 
               config = {
                 animations.enabled = true;
