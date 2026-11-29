@@ -125,7 +125,7 @@
                 }
                 {
                   keybind = "SHIFT + ${ws}";
-                  command = "hl.dsp.focus({ workspace = ${ws} })";
+                  command = "hl.dsp.window.move({ workspace = ${ws} })";
                 }
               ]
             )
