@@ -11,6 +11,10 @@
             useUserPackages = true;
             extraSpecialArgs = { inherit inputs; };
 
+            sharedModules =
+              (config.flake.modules.generic |> builtins.attrValues)
+              ++ (config.flake.modules.homeManager |> builtins.attrValues);
+
             users = {
               svc = ../users/svc;
               user = ../users/user;
@@ -18,7 +22,10 @@
           };
         }
       ]
-      ++ (builtins.attrValues config.flake.modules.nixos);
+      ++ (
+        (config.flake.modules.generic |> builtins.attrValues)
+        ++ (config.flake.modules.nixos |> builtins.attrValues)
+      );
 
       specialArgs = { inherit inputs; };
     };

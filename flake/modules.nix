@@ -2,7 +2,12 @@
   imports = [
     inputs.flake-parts.flakeModules.modules
 
+    ../modules/config.nix
+
     ../modules/hardware/nvidia.nix
     ../modules/hardware/corsair.nix
+
+    ../modules/desktop/uwsm.nix
+    ../modules/desktop/hyprland.nix
   ];
 }

@@ -3,7 +3,7 @@
     # Modules
     ../../modules/home-manager/fonts.nix
 
-    ../../modules/home-manager/desktop/hyprland.nix
+    # ../../modules/home-manager/desktop/hyprland.nix
     ../../modules/home-manager/desktop/noctalia.nix
 
     ../../modules/home-manager/programs/nh.nix

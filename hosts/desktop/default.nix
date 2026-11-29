@@ -12,8 +12,8 @@ _: {
     ./networking.nix
     ./environment.nix
 
-    ../../modules/nixos/desktop/uwsm.nix
-    ../../modules/nixos/desktop/hyprland.nix
+    # ../../modules/nixos/desktop/uwsm.nix
+    # ../../modules/nixos/desktop/hyprland.nix
 
     ../../modules/nixos/programs/zsh.nix
     ../../modules/nixos/programs/steam.nix
@@ -30,6 +30,25 @@ _: {
       corsair = {
         enable = true;
         group = 100; # TODO: Switch to specifically declared ckb-next daemon gorup
+      };
+    };
+
+    desktop = {
+      uwsm = {
+        enable = true;
+        reducePackageSet = true;
+      };
+
+      hyprland = {
+        enable = true;
+        monitors = [
+          {
+            output = "DP-1";
+            mode = "1920x1080@144";
+            position = "0x0";
+            scale = "1";
+          }
+        ];
       };
     };
   };
