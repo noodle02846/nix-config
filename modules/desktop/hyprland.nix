@@ -83,54 +83,7 @@
             }
           );
 
-          default = [
-            {
-              keybind = "Escape";
-              command = "hl.dsp.window.close()";
-            }
-            {
-              keybind = "M";
-              command = "hl.dsp.exit()";
-            }
-            {
-              keybind = "mouse:272";
-              command = "hl.dsp.window.drag()";
-              mouseOnly = true;
-            }
-            {
-              keybind = "mouse:273";
-              command = "hl.dsp.window.resize()";
-              mouseOnly = true;
-            }
-            {
-              keybind = "equal";
-              command = "hl.dsp.focus({ workspace = 'e+1' })";
-            }
-            {
-              keybind = "minus";
-              command = "hl.dsp.focus({ workspace = 'e-1' })";
-            }
-          ]
-          ++ (
-            9
-            |> builtins.genList (
-              i:
-              let
-                ws = toString (i + 1);
-              in
-              [
-                {
-                  keybind = "${ws}";
-                  command = "hl.dsp.focus({ workspace = ${ws} })";
-                }
-                {
-                  keybind = "SHIFT + ${ws}";
-                  command = "hl.dsp.window.move({ workspace = ${ws} })";
-                }
-              ]
-            )
-            |> builtins.concatLists
-          );
+          default = [ ];
         };
 
         curves = lib.mkOption {
@@ -183,85 +136,7 @@
             }
           );
 
-          default = [
-            {
-              name = "easeOutQuint";
-              type = "bezier";
-              points = [
-                [
-                  0.23
-                  1
-                ]
-                [
-                  0.32
-                  1
-                ]
-              ];
-            }
-            {
-              name = "easeInOutCubic";
-              type = "bezier";
-              points = [
-                [
-                  0.65
-                  0.05
-                ]
-                [
-                  0.36
-                  1
-                ]
-              ];
-            }
-            {
-              name = "linear";
-              type = "bezier";
-              points = [
-                [
-                  0
-                  0
-                ]
-                [
-                  1
-                  1
-                ]
-              ];
-            }
-            {
-              name = "almostLinear";
-              type = "bezier";
-              points = [
-                [
-                  0.5
-                  0.5
-                ]
-                [
-                  0.75
-                  1
-                ]
-              ];
-            }
-            {
-              name = "quick";
-              type = "bezier";
-              points = [
-                [
-                  0.15
-                  0
-                ]
-                [
-                  0.1
-                  1
-                ]
-              ];
-            }
-            {
-              name = "easy";
-              type = "spring";
-              mass = 1;
-              stiffness = 71.2633;
-              damping = 15.8273644;
-            }
-          ];
+          default = [ ];
         };
 
         animations = lib.mkOption {
@@ -311,129 +186,12 @@
             }
           );
 
-          default = [
-            {
-              leaf = "global";
-              speed = 10;
-              bezier = "default";
-            }
-            {
-              leaf = "border";
-              speed = 5.39;
-              bezier = "easeOutQuint";
-            }
-            {
-              leaf = "windows";
-              speed = 4.79;
-              spring = "easy";
-            }
-            {
-              leaf = "windowsIn";
-              speed = 4.1;
-              spring = "easy";
-              style = "popin 87%";
-            }
-            {
-              leaf = "windowsOut";
-              speed = 1.49;
-              bezier = "linear";
-              style = "popin 87%";
-            }
-            {
-              leaf = "fadeIn";
-              speed = 1.73;
-              bezier = "almostLinear";
-            }
-            {
-              leaf = "fadeOut";
-              speed = 1.46;
-              bezier = "almostLinear";
-            }
-            {
-              leaf = "fade";
-              speed = 3.03;
-              bezier = "quick";
-            }
-            {
-              leaf = "layers";
-              speed = 3.81;
-              bezier = "easeOutQuint";
-            }
-            {
-              leaf = "layersIn";
-              speed = 4;
-              bezier = "easeOutQuint";
-              style = "fade";
-            }
-            {
-              leaf = "layersOut";
-              speed = 1.5;
-              bezier = "linear";
-              style = "fade";
-            }
-            {
-              leaf = "fadeLayersIn";
-              speed = 1.79;
-              bezier = "almostLinear";
-            }
-            {
-              leaf = "fadeLayersOut";
-              speed = 1.39;
-              bezier = "almostLinear";
-            }
-            {
-              leaf = "workspaces";
-              speed = 1.94;
-              bezier = "almostLinear";
-              style = "fade";
-            }
-            {
-              leaf = "workspacesIn";
-              speed = 1.21;
-              bezier = "almostLinear";
-              style = "fade";
-            }
-            {
-              leaf = "workspacesOut";
-              speed = 1.94;
-              bezier = "almostLinear";
-              style = "fade";
-            }
-            {
-              leaf = "zoomFactor";
-              speed = 7;
-              bezier = "quick";
-            }
-          ];
+          default = [ ];
         };
 
         windowRules = lib.mkOption {
           type = lib.types.listOf lib.types.attrs;
-          default = [
-            {
-              name = "suppress-maximize-events";
-              match.class = ".*";
-              suppress_event = "maximize";
-            }
-            {
-              name = "fix-xwayland-drags";
-              match = {
-                class = "^$";
-                title = "^$";
-                xwayland = true;
-                float = true;
-                fullscreen = false;
-                pin = false;
-              };
-              no_focus = true;
-            }
-            {
-              name = "move-hyprland-run";
-              match.class = "hyprland-run";
-              move = "20 monitor_h-120";
-              float = true;
-            }
-          ];
+          default = [ ];
         };
 
         workspaceRules = lib.mkOption {
@@ -454,12 +212,269 @@
         cfg = config.noodle.desktop;
       in
       {
-        config = lib.mkIf cfg.hyprland.enable {
-          programs.hyprland = {
-            enable = true;
-            withUWSM = cfg.uwsm.enable;
-          };
-        };
+        config = lib.mkMerge [
+          {
+            noodle.desktop.hyprland = {
+              binds =
+                lib.mkBefore [
+                  {
+                    keybind = "Escape";
+                    command = "hl.dsp.window.close()";
+                  }
+                  {
+                    keybind = "M";
+                    command = "hl.dsp.exit()";
+                  }
+                  {
+                    keybind = "mouse:272";
+                    command = "hl.dsp.window.drag()";
+                    mouseOnly = true;
+                  }
+                  {
+                    keybind = "mouse:273";
+                    command = "hl.dsp.window.resize()";
+                    mouseOnly = true;
+                  }
+                  {
+                    keybind = "equal";
+                    command = "hl.dsp.focus({ workspace = 'e+1' })";
+                  }
+                  {
+                    keybind = "minus";
+                    command = "hl.dsp.focus({ workspace = 'e-1' })";
+                  }
+                ]
+                ++ (
+                  9
+                  |> builtins.genList (
+                    i:
+                    let
+                      ws = toString (i + 1);
+                    in
+                    [
+                      {
+                        keybind = "${ws}";
+                        command = "hl.dsp.focus({ workspace = ${ws} })";
+                      }
+                      {
+                        keybind = "SHIFT + ${ws}";
+                        command = "hl.dsp.window.move({ workspace = ${ws} })";
+                      }
+                    ]
+                  )
+                  |> builtins.concatLists
+                );
+
+              curves = lib.mkBefore [
+                {
+                  name = "easeOutQuint";
+                  type = "bezier";
+                  points = [
+                    [
+                      0.23
+                      1
+                    ]
+                    [
+                      0.32
+                      1
+                    ]
+                  ];
+                }
+                {
+                  name = "easeInOutCubic";
+                  type = "bezier";
+                  points = [
+                    [
+                      0.65
+                      0.05
+                    ]
+                    [
+                      0.36
+                      1
+                    ]
+                  ];
+                }
+                {
+                  name = "linear";
+                  type = "bezier";
+                  points = [
+                    [
+                      0
+                      0
+                    ]
+                    [
+                      1
+                      1
+                    ]
+                  ];
+                }
+                {
+                  name = "almostLinear";
+                  type = "bezier";
+                  points = [
+                    [
+                      0.5
+                      0.5
+                    ]
+                    [
+                      0.75
+                      1
+                    ]
+                  ];
+                }
+                {
+                  name = "quick";
+                  type = "bezier";
+                  points = [
+                    [
+                      0.15
+                      0
+                    ]
+                    [
+                      0.1
+                      1
+                    ]
+                  ];
+                }
+                {
+                  name = "easy";
+                  type = "spring";
+                  mass = 1;
+                  stiffness = 71.2633;
+                  damping = 15.8273644;
+                }
+              ];
+
+              animations = lib.mkBefore [
+                {
+                  leaf = "global";
+                  speed = 10;
+                  bezier = "default";
+                }
+                {
+                  leaf = "border";
+                  speed = 5.39;
+                  bezier = "easeOutQuint";
+                }
+                {
+                  leaf = "windows";
+                  speed = 4.79;
+                  spring = "easy";
+                }
+                {
+                  leaf = "windowsIn";
+                  speed = 4.1;
+                  spring = "easy";
+                  style = "popin 87%";
+                }
+                {
+                  leaf = "windowsOut";
+                  speed = 1.49;
+                  bezier = "linear";
+                  style = "popin 87%";
+                }
+                {
+                  leaf = "fadeIn";
+                  speed = 1.73;
+                  bezier = "almostLinear";
+                }
+                {
+                  leaf = "fadeOut";
+                  speed = 1.46;
+                  bezier = "almostLinear";
+                }
+                {
+                  leaf = "fade";
+                  speed = 3.03;
+                  bezier = "quick";
+                }
+                {
+                  leaf = "layers";
+                  speed = 3.81;
+                  bezier = "easeOutQuint";
+                }
+                {
+                  leaf = "layersIn";
+                  speed = 4;
+                  bezier = "easeOutQuint";
+                  style = "fade";
+                }
+                {
+                  leaf = "layersOut";
+                  speed = 1.5;
+                  bezier = "linear";
+                  style = "fade";
+                }
+                {
+                  leaf = "fadeLayersIn";
+                  speed = 1.79;
+                  bezier = "almostLinear";
+                }
+                {
+                  leaf = "fadeLayersOut";
+                  speed = 1.39;
+                  bezier = "almostLinear";
+                }
+                {
+                  leaf = "workspaces";
+                  speed = 1.94;
+                  bezier = "almostLinear";
+                  style = "fade";
+                }
+                {
+                  leaf = "workspacesIn";
+                  speed = 1.21;
+                  bezier = "almostLinear";
+                  style = "fade";
+                }
+                {
+                  leaf = "workspacesOut";
+                  speed = 1.94;
+                  bezier = "almostLinear";
+                  style = "fade";
+                }
+                {
+                  leaf = "zoomFactor";
+                  speed = 7;
+                  bezier = "quick";
+                }
+              ];
+
+              windowRules = lib.mkBefore [
+                {
+                  name = "suppress-maximize-events";
+                  match.class = ".*";
+                  suppress_event = "maximize";
+                }
+                {
+                  name = "fix-xwayland-drags";
+                  match = {
+                    class = "^$";
+                    title = "^$";
+                    xwayland = true;
+                    float = true;
+                    fullscreen = false;
+                    pin = false;
+                  };
+                  no_focus = true;
+                }
+                {
+                  name = "move-hyprland-run";
+                  match.class = "hyprland-run";
+                  move = "20 monitor_h-120";
+                  float = true;
+                }
+              ];
+            };
+          }
+
+          (lib.mkIf cfg.hyprland.enable {
+            programs.hyprland = {
+              enable = true;
+              withUWSM = cfg.uwsm.enable;
+            };
+          })
+        ];
       };
 
     homeManager.hyprland =
