@@ -50,6 +50,8 @@ _: {
           }
         ];
       };
+
+      noctalia.enable = true;
     };
   };
 

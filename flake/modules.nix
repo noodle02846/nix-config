@@ -9,5 +9,6 @@
 
     ../modules/desktop/uwsm.nix
     ../modules/desktop/hyprland.nix
+    ../modules/desktop/noctalia.nix
   ];
 }
