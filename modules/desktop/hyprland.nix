@@ -215,8 +215,8 @@
         config = lib.mkMerge [
           {
             noodle.desktop.hyprland = {
-              binds =
-                lib.mkBefore [
+              binds = lib.mkBefore (
+                [
                   {
                     keybind = "Escape";
                     command = "hl.dsp.window.close()";
@@ -263,7 +263,8 @@
                     ]
                   )
                   |> builtins.concatLists
-                );
+                )
+              );
 
               curves = lib.mkBefore [
                 {
