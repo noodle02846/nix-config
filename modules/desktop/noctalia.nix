@@ -1,4 +1,4 @@
-{ lib, ... }: {
+{ lib, self, ... }: {
   flake.modules = {
     generic.noctalia = {
       options.noodle.desktop.noctalia.enable = lib.mkEnableOption ''
@@ -189,6 +189,16 @@
               wallpaper = {
                 enabled = true;
                 fill_mode = "crop";
+
+                transition_on_startup = true;
+
+                directory = "${self}/assets/wallpapers";
+
+                automation = {
+                  enabled = true;
+                  interval_seconds = 3600;
+                  pause_on_fullscreen = true;
+                };
               };
 
               nightlight = {
