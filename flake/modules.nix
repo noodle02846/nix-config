@@ -8,6 +8,7 @@
     ../modules/hardware/corsair.nix
 
     ../modules/desktop/uwsm.nix
+    ../modules/desktop/cursor.nix
     ../modules/desktop/hyprland.nix
     ../modules/desktop/noctalia.nix
   ];
