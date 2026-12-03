@@ -55,6 +55,8 @@ _: {
         ];
       };
 
+      cursor.enable = true;
+
       noctalia.enable = true;
     };
   };
