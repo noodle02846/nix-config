@@ -169,6 +169,7 @@
                 end = [
                   "tray"
                   "media"
+                  "privacy"
                   "notifications"
                   "volume"
                   "session"
