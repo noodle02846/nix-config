@@ -149,6 +149,8 @@
               bar.default = {
                 position = "left";
 
+                background_opacity = 0.75;
+
                 radius = 50;
 
                 concave_edge_corners = false;
@@ -156,7 +158,24 @@
                 margin_edge = 10;
 
                 widget_spacing = 10;
+
+                start = [
+                  "launcher"
+                  "control-center"
+                  "wallpaper"
+                  "workspaces"
+                ];
+                center = [ "clock" ];
+                end = [
+                  "tray"
+                  "media"
+                  "notifications"
+                  "volume"
+                  "session"
+                ];
               };
+
+              widget.privacy.hide_inactive = true;
 
               wallpaper = {
                 enabled = true;
