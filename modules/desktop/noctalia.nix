@@ -17,67 +17,31 @@
             binds =
               let
                 ipc = "noctalia msg";
+
+                mkIPCBind = keybind: subCommand: useMod: {
+                  inherit keybind useMod;
+                  command = "hl.dsp.exec_cmd('${ipc} ${subCommand}')";
+                };
               in
               [
                 # Shell controls
-                {
-                  keybind = "grave";
-                  command = "hl.dsp.exec_cmd('${ipc} panel-toggle launcher')";
-                }
-                {
-                  keybind = "tab";
-                  command = "hl.dsp.exec_cmd('${ipc} panel-toggle control-center')";
-                }
-                {
-                  keybind = "semicolon";
-                  command = "hl.dsp.exec_cmd('${ipc} settings-toggle')";
-                }
+                (mkIPCBind "grave" "panel-toggle launcher" true)
+                (mkIPCBind "tab" "panel-toggle control-center" true)
+                (mkIPCBind "semicolon" "settings-toggle" true)
 
                 # Window controls
-                {
-                  keybind = "alt + tab";
-                  command = "hl.dsp.exec_cmd('${ipc} window-switcher hold')";
-                  useMod = false;
-                }
-                {
-                  keybind = "alt + shift + tab";
-                  command = "hl.dsp.exec_cmd('${ipc} window-switcher hold reverse')";
-                  useMod = false;
-                }
+                (mkIPCBind "alt + tab" "window-switcher hold" false)
+                (mkIPCBind "alt + shift + tab" "window-switcher hold reverse" false)
 
                 # Screenshot controls
-                {
-                  keybind = "print";
-                  command = "hl.dsp.exec_cmd('${ipc} screenshot-region')";
-                  useMod = false;
-                }
-                {
-                  keybind = "ctrl + print";
-                  command = "hl.dsp.exec_cmd('${ipc} screenshot-window')";
-                  useMod = false;
-                }
-                {
-                  keybind = "shift + print";
-                  command = "hl.dsp.exec_cmd('${ipc} screenshot-fullscreen')";
-                  useMod = false;
-                }
+                (mkIPCBind "print" "screenshot-region" false)
+                (mkIPCBind "ctrl + print" "screenshot-window" false)
+                (mkIPCBind "shift + print" "screenshot-fullscreen" false)
 
-                # Media contorls
-                {
-                  keybind = "XF86AudioRaiseVolume";
-                  command = "hl.dsp.exec_cmd('${ipc} volume-up')";
-                  useMod = false;
-                }
-                {
-                  keybind = "XF86AudioLowerVolume";
-                  command = "hl.dsp.exec_cmd('${ipc} volume-down')";
-                  useMod = false;
-                }
-                {
-                  keybind = "XF86AudioMute";
-                  command = "hl.dsp.exec_cmd('${ipc} volume-mute')";
-                  useMod = false;
-                }
+                # Media controls
+                (mkIPCBind "XF86AudioRaiseVolume" "volume-up" false)
+                (mkIPCBind "XF86AudioLowerVolume" "volume-down" false)
+                (mkIPCBind "XF86AudioMute" "volume-mute" false)
               ];
 
             windowRules = [
@@ -106,6 +70,13 @@
                 name = "noctalia-no-anim";
                 match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
                 no_anim = true;
+              }
+              {
+                name = "noctalia-blur";
+                match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+                ignore_alpha = 0.5;
+                blur = true;
+                blur_popups = true;
               }
             ];
           };
@@ -141,9 +112,10 @@
                 #       and achieves the same effect of `uwsm app -- $CMD`
                 launch_apps_as_systemd_services = true;
 
+                # Clipboard settings
+                # NOTE: Does not affect screenshot clipboard settings
                 clipboard_enabled = false;
-                clipboard_keep_from_closed_app = false;
-                clipboard_history_max_entries = 1;
+                clipboard_keep_from_closed_apps = false;
 
                 panel = {
                   transparency_mode = "glass";
