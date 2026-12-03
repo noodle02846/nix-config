@@ -7,6 +7,8 @@
     ../modules/hardware/nvidia.nix
     ../modules/hardware/corsair.nix
 
+    ../modules/networking/dns.nix
+
     ../modules/desktop/uwsm.nix
     ../modules/desktop/cursor.nix
     ../modules/desktop/hyprland.nix

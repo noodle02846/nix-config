@@ -2,12 +2,6 @@ _: {
   networking = {
     hostName = "desktop";
 
-    nameservers = [
-      # Quad9
-      "9.9.9.9"
-      "149.112.112.112"
-    ];
-
     enableIPv6 = false;
 
     nftables.enable = true;

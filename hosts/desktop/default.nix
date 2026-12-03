@@ -33,6 +33,10 @@ _: {
       };
     };
 
+    networking = {
+      dns.enable = true;
+    };
+
     desktop = {
       uwsm = {
         enable = true;
