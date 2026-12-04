@@ -10,6 +10,7 @@
     ../modules/networking/dns.nix
 
     ../modules/desktop/uwsm.nix
+    ../modules/desktop/greetd.nix
     ../modules/desktop/cursor.nix
     ../modules/desktop/hyprland.nix
     ../modules/desktop/noctalia.nix

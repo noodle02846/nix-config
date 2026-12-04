@@ -19,7 +19,7 @@ _: {
     ../../modules/nixos/programs/steam.nix
 
     ../../modules/nixos/services/ntpd.nix
-    ../../modules/nixos/services/greetd.nix
+    # ../../modules/nixos/services/greetd.nix
     ../../modules/nixos/services/mullvad.nix
     ../../modules/nixos/services/pipewire.nix
   ];
@@ -42,6 +42,8 @@ _: {
         enable = true;
         reducePackageSet = true;
       };
+
+      greetd.enable = true;
 
       hyprland = {
         enable = true;
