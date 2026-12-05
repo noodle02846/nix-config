@@ -9,6 +9,8 @@
 
     ../modules/networking/dns.nix
 
+    ../modules/audio/pipewire.nix
+
     ../modules/desktop/uwsm.nix
     ../modules/desktop/greetd.nix
     ../modules/desktop/cursor.nix

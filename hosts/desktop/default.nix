@@ -21,7 +21,7 @@ _: {
     ../../modules/nixos/services/ntpd.nix
     # ../../modules/nixos/services/greetd.nix
     ../../modules/nixos/services/mullvad.nix
-    ../../modules/nixos/services/pipewire.nix
+    # ../../modules/nixos/services/pipewire.nix
   ];
 
   noodle = {
@@ -35,6 +35,11 @@ _: {
 
     networking = {
       dns.enable = true;
+    };
+
+    audio = {
+      useRealtimeKit = true;
+      pipewire.enable = true;
     };
 
     desktop = {
