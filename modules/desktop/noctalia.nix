@@ -42,6 +42,11 @@
                 (mkIPCBind "XF86AudioRaiseVolume" "volume-up" false)
                 (mkIPCBind "XF86AudioLowerVolume" "volume-down" false)
                 (mkIPCBind "XF86AudioMute" "volume-mute" false)
+
+                (mkIPCBind "XF86AudioPlay" "media toggle" false)
+                (mkIPCBind "XF86AudioStop" "media stop" false)
+                (mkIPCBind "XF86AudioPrev" "media previous" false)
+                (mkIPCBind "XF86AudioNext" "media next" false)
               ];
 
             windowRules = [
