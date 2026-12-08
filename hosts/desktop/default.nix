@@ -27,6 +27,7 @@ _: {
   noodle = {
     hardware = {
       nvidia.enable = true;
+
       corsair = {
         enable = true;
         group = 100; # TODO: Switch to specifically declared ckb-next daemon gorup
@@ -65,6 +66,10 @@ _: {
       cursor.enable = true;
 
       noctalia.enable = true;
+    };
+
+    terminal = {
+      foot.enable = true;
     };
   };
 
