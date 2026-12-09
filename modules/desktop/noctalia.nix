@@ -115,7 +115,7 @@
 
                 # NOTE: Follow UWSM lifecycle recommendation
                 launch_apps_as_systemd_services = false;
-                launch_apps_custom_command = "uwsm app -t service -- $CMD";
+                launch_apps_custom_command = "uwsm app -- $CMD";
 
                 # Clipboard settings
                 # NOTE: Does not affect screenshot clipboard settings
