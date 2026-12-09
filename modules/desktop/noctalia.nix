@@ -113,18 +113,16 @@
 
                 font_family = "SpaceMono Nerd Font Mono";
 
-                # NOTE: Preferred native method over launch_apps_custom_command
-                #       and achieves the same effect of `uwsm app -- $CMD`
-                launch_apps_as_systemd_services = true;
+                # NOTE: Follow UWSM lifecycle recommendation
+                launch_apps_as_systemd_services = false;
+                launch_apps_custom_command = "uwsm app -t service -- $CMD";
 
                 # Clipboard settings
                 # NOTE: Does not affect screenshot clipboard settings
                 clipboard_enabled = false;
                 clipboard_keep_from_closed_apps = false;
 
-                panel = {
-                  transparency_mode = "glass";
-                };
+                panel.transparency_mode = "glass";
 
                 launcher = {
                   layout = "simple";
@@ -170,7 +168,9 @@
                   "wallpaper"
                   "workspaces"
                 ];
+
                 center = [ "clock" ];
+
                 end = [
                   "tray"
                   "media"
