@@ -73,6 +73,8 @@ _: {
     };
   };
 
+  services.speechd.enable = false;
+
   nix = {
     gc = {
       automatic = true;
