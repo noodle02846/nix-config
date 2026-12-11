@@ -87,7 +87,7 @@ _: {
       automatic = true;
       persistent = true;
 
-      options = "--delete-older-than 30d";
+      options = "--delete-older-than 7d";
 
       dates = [ "04:00" ];
       randomizedDelaySec = "30min";
