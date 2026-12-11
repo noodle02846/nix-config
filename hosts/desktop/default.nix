@@ -37,6 +37,11 @@ _: {
     networking = {
       dns.enable = true;
       time.enable = true;
+
+      mullvad = {
+        enable = true;
+        daemon.enableHardening = true;
+      };
     };
 
     audio = {

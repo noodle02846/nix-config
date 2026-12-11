@@ -9,6 +9,7 @@
 
     ../modules/networking/dns.nix
     ../modules/networking/time.nix
+    ../modules/networking/mullvad.nix
 
     ../modules/audio/pipewire.nix
 
