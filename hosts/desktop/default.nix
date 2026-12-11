@@ -18,7 +18,7 @@ _: {
     ../../modules/nixos/programs/zsh.nix
     ../../modules/nixos/programs/steam.nix
 
-    ../../modules/nixos/services/ntpd.nix
+    # ../../modules/nixos/services/ntpd.nix
     # ../../modules/nixos/services/greetd.nix
     ../../modules/nixos/services/mullvad.nix
     # ../../modules/nixos/services/pipewire.nix
@@ -36,6 +36,7 @@ _: {
 
     networking = {
       dns.enable = true;
+      time.enable = true;
     };
 
     audio = {
@@ -73,6 +74,7 @@ _: {
     };
   };
 
+  # NOTE: Disables TTS speech services
   services.speechd.enable = false;
 
   nix = {

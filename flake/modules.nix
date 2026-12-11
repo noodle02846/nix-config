@@ -8,6 +8,7 @@
     ../modules/hardware/corsair.nix
 
     ../modules/networking/dns.nix
+    ../modules/networking/time.nix
 
     ../modules/audio/pipewire.nix
 
