@@ -20,7 +20,7 @@ _: {
 
     # ../../modules/nixos/services/ntpd.nix
     # ../../modules/nixos/services/greetd.nix
-    ../../modules/nixos/services/mullvad.nix
+    # ../../modules/nixos/services/mullvad.nix
     # ../../modules/nixos/services/pipewire.nix
   ];
 
