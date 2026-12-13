@@ -1,8 +1,4 @@
 { lib, ... }: {
-  imports = [
-    ../../modules/systemd/system/acpid.nix
-  ];
-
   systemd = {
     # NOTE: Enable coredumps and set storage to `none` to prevent log exposure
     coredump = {

@@ -79,6 +79,9 @@ _: {
     };
   };
 
+  # NOTE: Disables acpid service enabled by NVIDIA x11 videoDrivers
+  services.acpid.enable = false;
+
   # NOTE: Disables TTS speech services
   services.speechd.enable = false;
 
