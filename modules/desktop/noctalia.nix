@@ -138,7 +138,7 @@
                   save_to_file = true;
                   copy_to_clipboard = true;
 
-                  format = "jxl";
+                  format = "jpeg";
                   quality = 100;
 
                   annotate = false;
