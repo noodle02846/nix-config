@@ -7,12 +7,14 @@
     };
 
     homeManager.foot =
-      { noodle, ... }:
+      { noodle, pkgs, ... }:
       let
         cfg = noodle.terminal.foot;
       in
       {
         config = lib.mkIf cfg.enable {
+          home.packages = [ pkgs.nerd-fonts.proggy-clean-tt ];
+
           programs.foot = {
             enable = true;
 

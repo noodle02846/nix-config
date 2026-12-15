@@ -1,8 +1,6 @@
 { config, ... }: {
   imports = [
     # Modules
-    ../../modules/home-manager/fonts.nix
-
     # ../../modules/home-manager/desktop/hyprland.nix
     # ../../modules/home-manager/desktop/noctalia.nix
 
@@ -30,6 +28,7 @@
     stateVersion = "26.05";
   };
 
+  # User directories
   xdg = {
     enable = true;
 

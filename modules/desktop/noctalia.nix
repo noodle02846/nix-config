@@ -89,12 +89,14 @@
       };
 
     homeManager.noctalia =
-      { noodle, ... }:
+      { noodle, pkgs, ... }:
       let
         cfg = noodle.desktop.noctalia;
       in
       {
         config = lib.mkIf cfg.enable {
+          home.packages = [ pkgs.nerd-fonts.space-mono ];
+
           programs.noctalia = {
             enable = true;
             systemd.enable = true;
