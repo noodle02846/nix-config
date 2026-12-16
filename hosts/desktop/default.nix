@@ -5,7 +5,7 @@ _: {
     ./swap.nix
     ./time.nix
     ./users.nix
-    ./console.nix
+    # ./console.nix
     ./systemd.nix
     ./hardware.nix
     ./security.nix
@@ -79,6 +79,11 @@ _: {
     };
 
     terminal = {
+      console = {
+        customFont = true;
+        enableTheming = true;
+      };
+
       foot.enable = true;
     };
   };

@@ -21,6 +21,7 @@
     ../modules/desktop/hyprland.nix
     ../modules/desktop/noctalia.nix
 
+    ../modules/terminal/console.nix
     ../modules/terminal/foot.nix
   ];
 }
