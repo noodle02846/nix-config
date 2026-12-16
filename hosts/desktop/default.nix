@@ -26,6 +26,10 @@ _: {
 
   noodle = {
     hardware = {
+      firmware.enableRedistribution = true;
+
+      intel.updateMicrocode = true;
+
       nvidia.enable = true;
 
       corsair = {

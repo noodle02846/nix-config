@@ -1,29 +1,13 @@
 { lib, ... }: {
-  hardware = {
-    graphics.enable = true;
-
-    enableRedistributableFirmware = lib.mkForce true;
-
-    # Previously set in hardware-configuration.nix
-    cpu.intel.updateMicrocode = lib.mkForce true;
-  };
-
   # Automatically generated hardware configuration:
-  boot = {
-    initrd = {
-      kernelModules = [ ];
-      availableKernelModules = [
-        "xhci_pci"
-        "ahci"
-        "nvme"
-        "usbhid"
-        "usb_storage"
-        "sd_mod"
-      ];
-    };
-
-    extraModulePackages = [ ];
-  };
+  boot.initrd.availableKernelModules = [
+    "xhci_pci"
+    "ahci"
+    "nvme"
+    "usbhid"
+    "usb_storage"
+    "sd_mod"
+  ];
 
   fileSystems = {
     "/" = {

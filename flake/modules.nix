@@ -4,6 +4,8 @@
 
     ../modules/config.nix
 
+    ../modules/hardware/intel.nix
+    ../modules/hardware/firmware.nix
     ../modules/hardware/nvidia.nix
     ../modules/hardware/corsair.nix
 
