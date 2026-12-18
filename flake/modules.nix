@@ -23,5 +23,7 @@
 
     ../modules/terminal/console.nix
     ../modules/terminal/foot.nix
+    ../modules/terminal/zsh.nix
+    ../modules/terminal/starship.nix
   ];
 }

@@ -15,7 +15,7 @@ _: {
     # ../../modules/nixos/desktop/uwsm.nix
     # ../../modules/nixos/desktop/hyprland.nix
 
-    ../../modules/nixos/programs/zsh.nix
+    # ../../modules/nixos/programs/zsh.nix
     ../../modules/nixos/programs/steam.nix
 
     # ../../modules/nixos/services/ntpd.nix
@@ -85,6 +85,8 @@ _: {
       };
 
       foot.enable = true;
+      zsh.enable = true;
+      starship.enable = true;
     };
   };
 
