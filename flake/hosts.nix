@@ -20,14 +20,16 @@
               useUserPackages = true;
               extraSpecialArgs = { inherit inputs; };
 
-              sharedModules = importModules [
-                "generic"
-                "homeManager"
-              ];
+              sharedModules = importModules [ "generic" ];
 
               users = {
                 svc = ../users/svc;
-                user = ../users/user;
+                user = {
+                  imports = [
+                    ../users/user
+                  ]
+                  ++ importModules [ "homeManager" ];
+                };
               };
             };
           }
