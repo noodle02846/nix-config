@@ -87,6 +87,11 @@ _: {
       foot.enable = true;
       zsh.enable = true;
       starship.enable = true;
+
+      atuin = {
+        enable = true;
+        enableMCPIntegration = true;
+      };
     };
   };
 
