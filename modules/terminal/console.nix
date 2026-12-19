@@ -19,7 +19,7 @@
               earlySetup = true;
 
               packages = [ pkgs.cozette ];
-              font = "${pkgs.cozette}/share/consolefonts/cozette6x13.psfu";
+              font = "${pkgs.cozette}/share/consolefonts/cozette12x26.psfu";
             };
           })
 
