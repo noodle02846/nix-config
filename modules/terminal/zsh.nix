@@ -1,7 +1,10 @@
 { lib, ... }: {
   flake.modules = {
     generic.zsh = {
-      options.noodle.terminal.zsh.enable = lib.mkEnableOption "Z shell";
+      options.noodle.terminal.zsh = {
+        enable = lib.mkEnableOption "Z shell";
+        setDefaultShell = lib.mkEnableOption "setting as default user shell";
+      };
     };
 
     nixos.zsh =
@@ -10,12 +13,18 @@
         cfg = config.noodle.terminal.zsh;
       in
       {
-        config = lib.mkIf cfg.enable {
-          programs.zsh = {
-            enable = true;
-            enableBashCompletion = true;
-          };
-        };
+        config = lib.mkMerge [
+          (lib.mkIf cfg.enable {
+            programs.zsh = {
+              enable = true;
+              enableBashCompletion = true;
+            };
+          })
+
+          (lib.mkIf (cfg.enable && cfg.setDefaultShell) {
+            users.defaultUserShell = config.programs.zsh.package;
+          })
+        ];
       };
 
     homeManager.zsh =

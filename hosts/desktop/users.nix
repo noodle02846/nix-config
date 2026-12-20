@@ -1,7 +1,5 @@
-{ pkgs, ... }: {
+_: {
   users = {
-    defaultUserShell = pkgs.zsh;
-
     users = {
       user = {
         isNormalUser = true;

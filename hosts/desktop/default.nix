@@ -85,7 +85,12 @@ _: {
       };
 
       foot.enable = true;
-      zsh.enable = true;
+
+      zsh = {
+        enable = true;
+        setDefaultShell = true;
+      };
+
       starship.enable = true;
 
       atuin = {
