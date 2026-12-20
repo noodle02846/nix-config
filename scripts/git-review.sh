@@ -3,8 +3,8 @@
 set -euo pipefail
 
 die() {
-  printf 'error: %s\n' "$1" >&2
-  exit 1
+	printf 'error: %s\n' "$1" >&2
+	exit 1
 }
 
 command -v git >/dev/null 2>&1 || die "git not found"
@@ -63,56 +63,56 @@ printf '\n'
 
 section "PATCHES (git format-patch, last ${PATCHES})"
 if [ "$PATCHES" -gt 0 ] && [ "$HAS_COMMITS" = 1 ]; then
-  git format-patch -"$PATCHES" --stdout --no-signature || echo '(none)'
+	git format-patch -"$PATCHES" --stdout --no-signature || echo '(none)'
 else
-  echo '(disabled or no commits)'
+	echo '(disabled or no commits)'
 fi
 printf '\n'
 
 section "GIT LOG — compact (last ${ONELINE})"
 if [ "$HAS_COMMITS" = 1 ]; then
-  git log --oneline --decorate -n "$ONELINE" || true
+	git log --oneline --decorate -n "$ONELINE" || true
 else
-  echo '(no commits)'
+	echo '(no commits)'
 fi
 printf '\n'
 
 section "GIT LOG — detailed with stats (last ${COMMITS})"
 if [ "$HAS_COMMITS" = 1 ]; then
-  git log --stat -n "$COMMITS" || true
+	git log --stat -n "$COMMITS" || true
 else
-  echo '(no commits)'
+	echo '(no commits)'
 fi
 printf '\n'
 
 section "FLAKE INPUTS"
 if [ -f flake.lock ]; then
-  if command -v jq >/dev/null 2>&1; then
-    jq -r '.nodes.root.inputs // {} | to_entries[] | "\(.key) -> \(.value)"' flake.lock
-  else
-    echo '(jq not available — set INCLUDE_LOCK=1 to dump the raw lock)'
-  fi
+	if command -v jq >/dev/null 2>&1; then
+		jq -r '.nodes.root.inputs // {} | to_entries[] | "\(.key) -> \(.value)"' flake.lock
+	else
+		echo '(jq not available — set INCLUDE_LOCK=1 to dump the raw lock)'
+	fi
 else
-  echo '(no flake.lock)'
+	echo '(no flake.lock)'
 fi
 printf '\n'
 
 if [ "$INCLUDE_LOCK" = 1 ] && [ -f flake.lock ]; then
-  section "FLAKE.LOCK (verbatim)"
-  cat flake.lock
-  printf '\n'
+	section "FLAKE.LOCK (verbatim)"
+	cat flake.lock
+	printf '\n'
 fi
 
 section "TRACKED FILES (${#FILES[@]} files)"
 for f in "${FILES[@]}"; do
-  size=$(stat -c%s "$f" 2>/dev/null || echo 0)
-  if [ "$size" -gt "$MAX_BYTES" ]; then
-    printf '%s\n\n' "---------- BEGIN FILE: $f (SKIPPED: ${size} bytes > MAX_BYTES) ----------"
-    continue
-  fi
-  printf '%s\n' "---------- BEGIN FILE: $f ----------"
-  cat "$f"
-  printf '%s\n\n' "---------- END FILE: $f ----------"
+	size=$(stat -c%s "$f" 2>/dev/null || echo 0)
+	if [ "$size" -gt "$MAX_BYTES" ]; then
+		printf '%s\n\n' "---------- BEGIN FILE: $f (SKIPPED: ${size} bytes > MAX_BYTES) ----------"
+		continue
+	fi
+	printf '%s\n' "---------- BEGIN FILE: $f ----------"
+	cat "$f"
+	printf '%s\n\n' "---------- END FILE: $f ----------"
 done
 [ "${#FILES[@]}" -gt 0 ] || echo '(no files matched GLOBS)'
 
