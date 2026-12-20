@@ -61,6 +61,8 @@ _: {
 
       hyprland = {
         enable = true;
+        setWaylandVariables = true;
+
         monitors = [
           {
             output = "DP-1";

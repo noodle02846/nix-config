@@ -3,7 +3,11 @@
     generic.hyprland = {
       options.noodle.desktop.hyprland = {
         enable = lib.mkEnableOption ''
-          Enable Hyprland wayland compositor
+          Hyprland wayland compositor
+        '';
+
+        setWaylandVariables = lib.mkEnableOption ''
+          Wayland specific environment variables
         '';
 
         monitors = lib.mkOption {
@@ -473,6 +477,12 @@
             programs.hyprland = {
               enable = true;
               withUWSM = cfg.uwsm.enable;
+            };
+          })
+
+          (lib.mkIf (cfg.hyprland.enable && cfg.hyprland.setWaylandVariables) {
+            environment.sessionVariables = {
+              "NIXOS_ZONE_WL" = "1";
             };
           })
         ];
