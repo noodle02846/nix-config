@@ -17,31 +17,36 @@
       in
       {
         config = lib.mkIf cfg.enable {
-          services.ntpd-rs = {
-            enable = true;
-            useNetworkingTimeServers = false;
+          services = {
+            # Turn off timesyncd to prevent running two time-sync daemons
+            timesyncd.enable = lib.mkForce false;
 
-            settings = {
-              synchronization.minimum-agreeing-sources = 3;
+            ntpd-rs = {
+              enable = true;
+              useNetworkingTimeServers = false;
 
-              source =
-                [
-                  # Netnod - Stockholm & Malmo
-                  "sth1.nts.netnod.se"
-                  "sth2.nts.netnod.se"
+              settings = {
+                synchronization.minimum-agreeing-sources = 3;
 
-                  "mmo1.nts.netnod.se"
-                  "mmo2.nts.netnod.se"
+                source =
+                  [
+                    # Netnod - Stockholm & Malmo
+                    "sth1.nts.netnod.se"
+                    "sth2.nts.netnod.se"
 
-                  # TimeNL - Arnhem & Ede
-                  "ntppool1.time.nl"
-                  "ntppool2.time.nl"
+                    "mmo1.nts.netnod.se"
+                    "mmo2.nts.netnod.se"
 
-                  # System76 - Ohio & Oregon
-                  "ohio.time.system76.com"
-                  "oregon.time.system76.com"
-                ]
-                |> map (mkTimeServer "nts");
+                    # TimeNL - Arnhem & Ede
+                    "ntppool1.time.nl"
+                    "ntppool2.time.nl"
+
+                    # System76 - Ohio & Oregon
+                    "ohio.time.system76.com"
+                    "oregon.time.system76.com"
+                  ]
+                  |> map (mkTimeServer "nts");
+              };
             };
           };
 

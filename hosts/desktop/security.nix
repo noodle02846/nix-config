@@ -8,9 +8,6 @@ _: {
     #       newer CPUs would increase IPC gains anyway
     allowSimultaneousMultithreading = false;
 
-    # Used for PipeWire
-    rtkit.enable = true;
-
     # NOTE: Untrusted guests planned
     virtualisation.flushL1DataCache = "always";
 

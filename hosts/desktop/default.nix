@@ -3,9 +3,7 @@ _: {
     ./sops.nix
     ./boot.nix
     ./swap.nix
-    ./time.nix
     ./users.nix
-    # ./console.nix
     ./systemd.nix
     ./hardware.nix
     ./security.nix
@@ -99,6 +97,8 @@ _: {
       };
     };
   };
+
+  time.timeZone = "America/Chicago";
 
   # NOTE: Disables acpid service enabled by NVIDIA x11 videoDrivers
   services.acpid.enable = false;
