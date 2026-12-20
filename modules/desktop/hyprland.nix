@@ -482,7 +482,7 @@
 
           (lib.mkIf (cfg.hyprland.enable && cfg.hyprland.setWaylandVariables) {
             environment.sessionVariables = {
-              "NIXOS_ZONE_WL" = "1";
+              "NIXOS_OZONE_WL" = "1";
             };
           })
         ];
