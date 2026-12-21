@@ -32,6 +32,11 @@
               enableEarlyBootBlocking = true;
               enableExcludeWrapper = true;
             };
+
+            boot.kernelModules = [
+              "tun"
+              "wireguard"
+            ];
           })
 
           (lib.mkIf (cfg.enable && cfg.daemon.forceUserspaceWireguard) {

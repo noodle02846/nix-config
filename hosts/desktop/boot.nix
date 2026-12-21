@@ -18,6 +18,7 @@
 
     kernelModules = [
       # Preload modules for Podman
+      "tun"
       "veth"
       "bridge"
       "br_netfilter"
@@ -29,9 +30,6 @@
       "nft_fib_ipv4"
       "nft_fib_ipv6"
       "nft_chain_nat"
-
-      # Preload tun module for Mullvad and Podman
-      "tun"
 
       # Preload packet module for dhcpcd
       "af_packet"
