@@ -34,9 +34,6 @@
       # Preload packet module for dhcpcd
       "af_packet"
 
-      # Preload zram module for swap
-      "zram"
-
       # Filesystems
       "ntfs3"
     ];

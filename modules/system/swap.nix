@@ -11,12 +11,16 @@
       in
       {
         config = lib.mkIf cfg.enable {
-          boot.kernel.sysctl = {
-            # Recommended zram swap settings
-            "vm.swappiness" = 200; # Raised from 180 to 200
-            "vm.page-cluster" = 0;
-            "vm.watermark_boost_factor" = 0;
-            "vm.watermark_scale_factor" = 125;
+          boot = {
+            kernel.sysctl = {
+              # Recommended zram swap settings
+              "vm.swappiness" = 200; # Raised from 180 to 200
+              "vm.page-cluster" = 0;
+              "vm.watermark_boost_factor" = 0;
+              "vm.watermark_scale_factor" = 125;
+            };
+
+            kernelModules = [ "zram" ];
           };
 
           zramSwap = {
