@@ -2,7 +2,6 @@ _: {
   imports = [
     ./sops.nix
     ./boot.nix
-    ./swap.nix
     ./users.nix
     ./systemd.nix
     ./hardware.nix
@@ -34,6 +33,10 @@ _: {
         enable = true;
         group = 100; # TODO: Switch to specifically declared ckb-next daemon gorup
       };
+    };
+
+    system = {
+      swap.enable = true;
     };
 
     networking = {

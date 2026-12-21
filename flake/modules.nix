@@ -9,6 +9,8 @@
     ../modules/hardware/nvidia.nix
     ../modules/hardware/corsair.nix
 
+    ../modules/system/swap.nix
+
     ../modules/networking/dns.nix
     ../modules/networking/time.nix
     ../modules/networking/mullvad.nix
