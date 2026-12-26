@@ -43,6 +43,12 @@ _: {
       dns.enable = true;
       time.enable = true;
 
+      network = {
+        enable = true;
+        interface = "eno1";
+        macType = "device";
+      };
+
       mullvad = {
         enable = true;
         daemon.enableHardening = true;

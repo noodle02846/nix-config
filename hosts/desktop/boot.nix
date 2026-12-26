@@ -31,9 +31,6 @@
       "nft_fib_ipv6"
       "nft_chain_nat"
 
-      # Preload packet module for dhcpcd
-      "af_packet"
-
       # Filesystems
       "ntfs3"
     ];

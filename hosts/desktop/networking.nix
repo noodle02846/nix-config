@@ -5,17 +5,18 @@ _: {
     enableIPv6 = false;
 
     nftables.enable = true;
-    networkmanager.enable = false;
 
-    dhcpcd = {
-      enable = true;
-      wait = "background";
-      allowSetuid = false;
-
-      extraConfig = ''
-        nohook resolv.conf
-      '';
-    };
+    # networkmanager.enable = false;
+    #
+    # dhcpcd = {
+    #   enable = true;
+    #   wait = "background";
+    #   allowSetuid = false;
+    #
+    #   extraConfig = ''
+    #     nohook resolv.conf
+    #   '';
+    # };
 
     firewall = {
       enable = true;
